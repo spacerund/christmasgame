@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to play: Christmas Game</title>
+<meta name="description" content="The gift exchange dice game hosted by Santa himself. Put him on the big screen and play along at home.">
+<meta property="og:title" content="Christmas Game">
+<meta property="og:description" content="The gift exchange dice game hosted by Santa himself. Put him on the big screen and play along at home.">
+<meta property="og:image" content="https://christmasgame.app/img/kerstman.jpg">
+<meta name="theme-color" content="#1a0606">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nacht: #1a0606;
+    --leer: #6e0f12;
+    --leer-donker: #3a0608;
+    --goud: #d9b45a;
+    --goud-licht: #f1d68a;
+    --perkament: #efe2c4;
+    --perkament-rand: #c9ad78;
+    --inkt: #2b1a10;
+    --inkt-zacht: #5a4330;
+    --zegel: #8f1218;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--inkt);
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 18%, rgba(255,170,80,.16), transparent 70%),
+      radial-gradient(ellipse at 50% 120%, #2a0909, var(--nacht) 70%);
+    background-color: var(--nacht);
+    font-family: "EB Garamond", Georgia, serif; font-size: 18px; line-height: 1.55;
+    padding: 28px 16px 48px; overflow-x: hidden;
+  }
+
+  /* ---------- het boek ---------- */
+  .boek { position: relative; max-width: 620px; margin: 0 auto; perspective: 2200px; }
+  .blad {
+    position: relative; padding: 34px 30px 40px;
+    background-color: var(--perkament);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(120,80,30,.28) 100%),
+      linear-gradient(90deg, rgba(90,60,20,.22), transparent 7%);
+    box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 0 1px var(--perkament-rand), inset 0 0 50px rgba(110,70,20,.22);
+    border-radius: 2px 6px 6px 2px;
+  }
+  @media (min-width: 560px) { .blad { padding: 48px 56px 52px; } }
+
+  .portret {
+    display: block; width: min(210px, 58%); height: auto; aspect-ratio: 4 / 5; margin: 0 auto 14px;
+    object-fit: cover; object-position: 50% 42%;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--perkament), 0 0 0 5px var(--goud), 0 0 0 7px var(--perkament), 0 0 0 8px rgba(140,100,40,.6), 0 10px 24px rgba(70,40,10,.35);
+    filter: sepia(.12) contrast(1.03);
+  }
+  .kop { text-align: center; }
+  .kop .boven { font-family: "IM Fell English SC", serif; letter-spacing: .22em; font-size: .82rem; color: var(--inkt-zacht); }
+  h1 {
+    font-family: "IM Fell English", serif; font-weight: 400; color: var(--leer);
+    font-size: clamp(1.9rem, 7vw, 2.7rem); line-height: 1.1; margin: .25em 0 .35em;
+  }
+  .sier { display: block; width: 160px; height: 14px; margin: 0 auto 18px; color: var(--goud); }
+  .intro { margin: 0 0 1.6em; }
+  .intro::first-letter {
+    font-family: "IM Fell English", serif; float: left; font-size: 3.6em; line-height: .82;
+    padding: 6px 8px 0 0; color: var(--leer);
+  }
+
+  .nodig { list-style: none; padding: 0; margin: 0 0 1.8em; }
+  .nodig li { padding: .45em 0 .45em 1.6em; border-bottom: 1px solid rgba(60,35,15,.2); position: relative; }
+  .nodig li::before { content: "\2726"; position: absolute; left: .1em; color: var(--goud); }
+  .start { text-align: center; margin: 0 0 1.4em; }
+  .knop { display: inline-block; font-family: "IM Fell English SC", serif; letter-spacing: .14em; font-size: 1.15rem; text-decoration: none;
+    color: var(--perkament); background: var(--leer); border: 1px solid var(--leer-donker); padding: 13px 30px;
+    box-shadow: 0 3px 0 var(--leer-donker), 0 8px 18px rgba(60,10,10,.3); transition: transform .15s ease, box-shadow .15s ease; }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--leer-donker), 0 4px 10px rgba(60,10,10,.3); }
+  .slot { text-align: center; font-style: italic; color: var(--inkt-zacht); margin: 0; }
+
+  /* ---------- handleiding ---------- */
+  .boek { max-width: 720px; }
+  h2 { font-family: "IM Fell English SC", serif; font-weight: 400; letter-spacing: .12em; font-size: 1.15rem; color: var(--leer);
+    margin: 2em 0 .5em; padding-bottom: .3em; border-bottom: 1px solid rgba(60,35,15,.3); }
+  h2 .nr { display: inline-block; min-width: 1.5em; color: var(--goud); -webkit-text-stroke: .4px var(--inkt-zacht); }
+  p { margin: 0 0 .8em; }
+  ol, ul.gewoon { margin: 0 0 1em; padding-left: 1.3em; }
+  ol li, ul.gewoon li { margin-bottom: .35em; }
+  .kort { display: grid; gap: 0; margin: 0 0 1.4em; counter-reset: stap; padding: 0; list-style: none; border-top: 1px solid rgba(60,35,15,.3); }
+  .kort li { counter-increment: stap; padding: .55em 0 .55em 2.2em; border-bottom: 1px solid rgba(60,35,15,.2); position: relative; margin: 0; }
+  .kort li::before { content: counter(stap); position: absolute; left: .2em; top: .3em; font-family: "IM Fell English", serif; font-size: 1.5em; color: var(--leer); }
+  table { border-collapse: collapse; width: 100%; margin: .4em 0 1em; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .35em .6em .35em 0; border-bottom: 1px solid rgba(60,35,15,.2); }
+  th { font-family: "IM Fell English SC", serif; font-weight: 400; letter-spacing: .1em; font-size: .85rem; color: var(--inkt-zacht); }
+  kbd { font: inherit; font-family: "IM Fell English SC", serif; letter-spacing: .06em; padding: 0 .4em; border: 1px solid var(--inkt-zacht); background: rgba(255,255,255,.35); white-space: nowrap; }
+  .ronde { margin: 0 0 1em; padding-left: 1em; border-left: 3px solid var(--goud); }
+  .ronde b { font-family: "IM Fell English SC", serif; font-weight: 400; letter-spacing: .08em; color: var(--leer); }
+  .ingebed .start, .ingebed .portret, .ingebed .start-telefoon { display: none; }
+  /* onderaan: terug naar de vorige pagina (in het spel verborgen; daar sluit je het venster) */
+  .start-telefoon { text-align: center; margin: 0 0 1.4em; }
+  .ingebed body, body.ingebed { padding: 0; background: var(--perkament); }
+  body.ingebed .boek { max-width: none; } body.ingebed .blad { box-shadow: none; border-radius: 0; min-height: 100vh; }
+
+  /* ---------- letters: drie niveaus, twee kleuren (Daniel, 29 nov) ----------
+     1. titel: IM Fell English, rood.  2. kopjes en knoppen: IM Fell English SC, rood.
+     3. alle overige tekst: EB Garamond, inkt, één grootte. Geen sierletter, geen grijze tekst, geen cursief. */
+  .intro::first-letter { all: unset; }
+  .ronde b, th, kbd, .kort li::before { font-family: "EB Garamond", Georgia, serif !important; letter-spacing: 0 !important; }
+  .ronde b, th { font-weight: 600 !important; color: var(--inkt) !important; font-size: 1em !important; }
+  .kort li::before { font-size: 1em !important; font-weight: 600; color: var(--leer); top: .55em !important; }
+  kbd { font-size: .92em; }
+
+  /* groter op de telefoon (Daniel, 29 nov) */
+  @media (max-width: 820px) { body { font-size: 20px !important; } h2 { font-size: 1.3rem !important; letter-spacing: .08em !important; } h1 { font-size: 2.6rem !important; } }
+  /* in het venster op de werfpagina: Terug zichtbaar, ruimte bovenin voor de muziekknop van de pagina eronder */
+  body.werf .start-telefoon { display: block; }
+  body.werf { padding-top: 56px; }
+</style>
+</head>
+<body>
+<script>if (window.parent !== window) document.body.classList.add('ingebed');
+  if (window.parent !== window && /[?&]werf/.test(location.search)) document.body.classList.add('werf');   // venster op de werfpagina: Terug blijft</script>
+<div class="boek"><div class="blad">
+  <div class="kop">
+    <h1>How to play</h1>
+  </div>
+  <svg class="sier" viewBox="0 0 160 14" aria-hidden="true"><path d="M0 7h62M98 7h62" stroke="currentColor" stroke-width="1"/><path d="M80 1l6 6-6 6-6-6z" fill="currentColor"/><circle cx="68" cy="7" r="1.6" fill="currentColor"/><circle cx="92" cy="7" r="1.6" fill="currentColor"/></svg>
+
+  <p class="intro">A dice game with gifts in which Santa calls the shots. He appears on the big screen and says who rolls, who gets a gift and who has to give one up. Every now and then he opens his Big Book for a challenge, a quiz question or a mini-game.</p>
+
+  <h2>In short</h2>
+  <ol class="kort">
+    <li>Put all the wrapped gifts in one pile in the middle.</li>
+    <li>Open the game on a laptop or computer, ideally connected to a big screen. Turn the sound on.</li>
+    <li>Enter the names in the order you are sitting, clockwise.</li>
+    <li>Connect a phone as the dice, pass it around and do what Santa says.</li>
+  </ol>
+
+  <h2>What you need</h2>
+  <ul class="gewoon">
+    <li><b>A laptop or computer.</b> Ideally connected to the TV or another big screen, so that everyone at the table can see Santa. Use Chrome and turn the sound on.</li>
+    <li><b>Wrapped gifts.</b> Everyone brings a few. How many is explained below.</li>
+    <li><b>A phone.</b> It becomes the dice and goes around the table.</li>
+    <li><b>One person at the computer.</b> To enter the names and work the menu. That person simply plays along.</li>
+    <li><b>A good hour of your time.</b></li>
+  </ul>
+  <p>You do not need real dice: they roll on the screen.</p>
+
+  <h2>How many gifts</h2>
+  <p>With only a few players, everyone brings a few more, or the pile runs out too quickly. With a large group, bring fewer, or the unwrapping takes too long.</p>
+  <table>
+    <tr><th>Players</th><th>Per person</th></tr>
+    <tr><td>2 to 4</td><td>5 gifts</td></tr>
+    <tr><td>5 to 7</td><td>4 gifts</td></tr>
+    <tr><td>8 or more</td><td>3 gifts</td></tr>
+  </table>
+
+  <h2>How the game goes</h2>
+  <div class="ronde"><p><b>Round 1: handing out the gifts.</b> Take turns rolling two dice. Santa says what happens: take a gift, give one away, or everyone at once. Whatever you take from the pile, you open right away. Roll doubles and you get another turn. This round lasts until the pile is gone.</p></div>
+  <div class="ronde"><p><b>Round 2: swap and steal.</b> Everything has been unwrapped and the clock is running. Gifts are swapped and stolen until time is up.</p></div>
+  <div class="ronde"><p><b>Round 3: the final round.</b> Everyone rolls one more time, with one die. Then Santa closes his book and you keep what you have.</p></div>
+  <p><b>The Big Book.</b> On some rolls Santa opens his book. A challenge, a quiz question or a mini-game then appears on the screen. Whoever does the challenge gets a reward. Santa does not have a voice yet in this version: read out loud what is written in the book.</p>
+  <p><b>At your own risk.</b> Only do what is fun and safe. If a challenge does not suit you, simply skip it. Everyone plays at their own risk; see the <a href="voorwaarden.html" target="_top">terms</a>.</p>
+
+  <h2>The phone as the dice</h2>
+  <p>This is the nicest way to play. Nobody has to walk to the computer: the phone goes around the table, just like real dice.</p>
+  <ul class="gewoon">
+    <li><b>Connecting.</b> At the start of the game you reach the Remote step. The code is already on the screen there. Scan it with your phone camera.</li>
+    <li><b>Rolling.</b> Whoever has the turn holds the button on the phone to shake and lets go to roll. Then you pass the phone on.</li>
+    <li><b>More than rolling.</b> For a quiz question you choose your answer on the phone, with "Next" you move on, and you use it to steer in Santa's mini-games.</li>
+    <li><b>One phone is enough.</b> A second phone only joins in when you choose "Use this phone" on it.</li>
+    <li><b>No phone at hand?</b> Then you roll with the space bar or the button on the screen.</li>
+  </ul>
+
+  <h2>Controls on the computer</h2>
+  <ul class="gewoon">
+    <li><b>Rolling:</b> hold the <kbd>space bar</kbd> to shake and let go. The button on the screen does the same.</li>
+    <li><b>Next:</b> <kbd>Enter</kbd>.</li>
+    <li><b>Full screen:</b> <kbd>F</kbd>.</li>
+    <li><b>Menu:</b> click the quill at the top right, or press <kbd>M</kbd>. The Big Book then opens. There you will find the music, the settings and the button for the next round.</li>
+    <li><b>On to round 2:</b> when the pile is gone, choose "Gifts gone: on to round 2" in the menu.</li>
+    <li><b>Reloaded the page?</b> Choose "Continue the previous game" on the start screen. The game then carries on where it was.</li>
+  </ul>
+
+  <h2>Make it your own</h2>
+  <ul class="gewoon">
+    <li><b>Your own challenges.</b> Under Settings, Santa says, you switch challenges on or off and write your own.</li>
+    <li><b>Challenges from the others.</b> Also under Santa says, you can create a link to send to the other players. Whatever they come up with arrives there. Do this on the computer you will play on.</li>
+    <li><b>Playing time.</b> At the start of round 2 you choose how many minutes the clock runs.</li>
+  </ul>
+
+  <p class="start-telefoon"><a class="knop" href="./" id="terug">Back</a></p>
+  <script>
+    // terug naar waar je vandaan kwam (de werfpagina); zonder vorige pagina naar de werfpagina zelf
+    document.getElementById('terug').addEventListener('click', e => {
+      if (document.body.classList.contains('werf')) { e.preventDefault(); parent.postMessage('hw-sluit', location.origin); return; }
+      if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) { e.preventDefault(); history.back(); }
+    });
+  </script>
+</div></div>
+</body>
+</html>
