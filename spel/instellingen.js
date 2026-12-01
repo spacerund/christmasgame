@@ -470,8 +470,7 @@ window.zeker = function (knop, vraag = 'Sure?') {
         <label class="veld"><span>Explanation on screen</span><textarea data-veld="uitleg">${esc(r.uitleg)}</textarea></label>
         ${r.dobbel ? `<label class="veld"><span>Reward after a challenge</span><input type="text" data-veld="beloning" value="${esc(r.beloning || '')}" placeholder="e.g. Challenge done? Then take a gift from the pile."></label>` : ''}
         <div class="rij3">
-          <div><label class="vlag"><input type="checkbox" data-veld="dobbel" ${r.dobbel ? 'checked' : ''}> With dice</label>
-          ${r.dobbel && r.stenen === 2 ? `<label class="vlag"><input type="checkbox" data-veld="dubbel" ${r.dubbel ? 'checked' : ''}> Rolled doubles: roll again</label>` : ''}</div>
+          <div><label class="vlag"><input type="checkbox" data-veld="dobbel" ${r.dobbel ? 'checked' : ''}> With dice</label></div>
           ${r.dobbel ? `<label class="veld"><span>Number of dice</span><select data-veld="stenen">
             <option value="1" ${r.stenen === 2 ? '' : 'selected'}>1 die: 6 outcomes</option>
             <option value="2" ${r.stenen === 2 ? 'selected' : ''}>2 dice: 11 outcomes (2 to 12)</option></select></label>` : '<span></span>'}
@@ -709,10 +708,6 @@ window.zeker = function (knop, vraag = 'Sure?') {
 
   function htmlAlgemeen() {
     return `<section>
-        <h2><span>Rolling doubles</span></h2>
-        <label class="vlag"><input type="checkbox" data-veld="dubbelAan" ${S.dubbelAan !== false ? 'checked' : ''}> Rolled doubles (two the same): roll again. Applies to all rounds; off = never, not even in rounds where it is switched on.</label>
-      </section>
-      <section>
         <h2><span>Quiz questions</span></h2>
         <label class="veld"><span>Thinking time for a quiz question, in seconds (0 = no clock)</span><input type="number" min="0" max="120" data-veld="quizTijd" value="${S.quizTijd ?? 15}"></label>
       </section>

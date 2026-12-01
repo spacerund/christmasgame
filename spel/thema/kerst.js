@@ -40,10 +40,9 @@
         naam: 'Handing out the gifts',
         beloning: 'Challenge done? Then take a gift from the pile and open it.',
         kort: { 2: 'Three gifts', 3: 'Two gifts', 4: 'One for the left', 5: 'One for someone', 6: 'Gift Shower', 7: 'Take a gift', 8: 'You and the right', 11: 'Sleigh Ride' },
-        uitleg: 'Take turns rolling two dice. Whatever you take from the pile, you open right away. Rolled doubles? Then you roll again. When the pile is gone, round 2 begins.',
+        uitleg: 'Take turns rolling two dice. Whatever you take from the pile, you open right away. When the pile is gone, round 2 begins.',
         dobbel: true,
         stenen: 2,
-        dubbel: true,
         // geen klok: deze ronde duurt tot de stapel op is (Daniel, 27 nov); verder met 'volgende ronde' in het menu
         acties: {
           2:  'Santa is smiling on you! {naam}, take three gifts from the pile and open them.',
@@ -68,7 +67,6 @@
         geheimeKlok: false,
         dobbel: true,
         stenen: 2,
-        dubbel: true,
         timerMinuten: 20,
         acties: {
           2:  'Revolution! Everyone passes their whole pile of gifts to the left.',
