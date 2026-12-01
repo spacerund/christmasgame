@@ -679,11 +679,14 @@ window.zeker = function (knop, vraag = 'Sure?') {
       <h2>Music</h2>
       <p><button class="tekst-link" data-regie="muziek">${i.muziekAan ? 'Music off' : 'Music on'}</button></p>
       <label class="veld spel-volume"><span>Volume</span><input type="range" min="0" max="100" value="${i.niveau}" data-regie-vol></label>
+      <h2>Santa's voice</h2>
+      <label class="veld spel-volume"><span>Volume</span><input type="range" min="0" max="100" value="${Math.round((window.__sint?.stemVolume ?? .7) * 100)}" data-stem-vol></label>
       <h2>Phone and instructions</h2>
       <p><button class="tekst-link" data-tab="bediening">Connect a phone</button> &nbsp; <button class="tekst-link" data-tab="uitleg">How to play</button></p>
     </section>`;
   }
   addEventListener('input', e => { if (e.target.matches?.('[data-regie-vol]') && window.__muziek) window.__muziek.niveau = +e.target.value; }, true);
+  addEventListener('input', e => { if (e.target.matches?.('[data-stem-vol]') && window.__sint) window.__sint.stemVolume = +e.target.value / 100; }, true);   // Daniel, 1 dec: volume van de stem apart
 
   // ---------- uitleg: de handleiding als hoofdstuk in het boek (Daniel, 29 nov: echt alles moet in het boek) ----------
   // Leest ../handleiding.html (dezelfde tekst als de losse pagina) en zet de inhoud zonder kop, sierlijn en knoppen in het boek.
