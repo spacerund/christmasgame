@@ -474,7 +474,7 @@
       try { localStorage.setItem('kerstspel-toegang', '1'); } catch {}
       q.delete('toegang'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     }
-    let open = lokaal; try { open = open || localStorage.getItem('kerstspel-toegang') === '1'; } catch {}
+    let open = true;   // OPEN sinds 1 dec (Daniel: 'Zet de kerstversies ook open'). Slot terug: open = lokaal || localStorage 'kerstspel-toegang'
     if (!open) { const o = document.getElementById('op-slot'); o.hidden = false; o.style.display = 'flex'; document.documentElement.style.overflow = 'hidden'; window.__opSlot = true; }
   })();
 </script>
