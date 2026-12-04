@@ -344,7 +344,7 @@
       const lijst = el.querySelector('#namen');
       const rij = (waarde = '') => {
         const r = document.createElement('div'); r.className = 'naam-rij';
-        r.innerHTML = `<span class="nr" title="Drag to change the order"></span><input class="naam" maxlength="24" placeholder="name" autocomplete="off" spellcheck="false"><input class="uitspraak" maxlength="32" placeholder="pronounced as" title="Does Santa say your name wrong? Write here how it sounds, for example Shivawn for Siobhan." autocomplete="off" spellcheck="false"><button type="button" class="luister" title="Have Santa say the name">Listen</button><button type="button" class="joker" title="Handed in challenges: may refuse one challenge">joker</button>`;
+        r.innerHTML = `<span class="nr" title="Drag to change the order"></span><input class="naam" maxlength="24" placeholder="name" autocomplete="off" spellcheck="false"><input class="uitspraak" maxlength="32" placeholder="pronounced as" title="Does Santa say your name wrong? Write here how it sounds, for example Shivawn for Siobhan." autocomplete="off" spellcheck="false"><button type="button" class="luister" title="Have Santa say the name">Listen</button><button type="button" class="luister anders" title="Have Santa say the name a different way (three recordings)">Another</button><button type="button" class="joker" title="Handed in challenges: may refuse one challenge">joker</button>`;
         r.querySelector('input').value = waarde;
         const u = r.querySelector('.uitspraak'), naamVeld = r.querySelector('.naam');
         u.value = uitspraakLijst[waarde] || '';
@@ -353,6 +353,12 @@
         naamVeld.addEventListener('change', () => { const n = naamVeld.value.trim(); if (!u.value.trim() && uitspraakLijst[n]) u.value = uitspraakLijst[n]; else zetUitspraak(); });   // bekende naam: uitspraak van de vorige keer
         if (u.value) r.classList.add('uitspraak-open');
         r.querySelector('.luister').addEventListener('click', () => { r.classList.add('uitspraak-open'); zetUitspraak(); const n = naamVeld.value.trim(); if (n) window.__sint?.zeg?.(`${n}, it is your turn.`); });
+        r.querySelector('.anders').addEventListener('click', async e => {   // volgende opname van deze naam (Daniel, 4 dec)
+          const knop = e.currentTarget, n = naamVeld.value.trim(); if (!n || knop.disabled) return;
+          zetUitspraak(); knop.disabled = true;
+          try { await window.__vooraf?.andereOpname(n); } finally { knop.disabled = false; }
+          if (naamVeld.value.trim() === n) window.__sint?.zeg?.(`${n}, it is your turn.`);
+        });
         const j = r.querySelector('.joker');
         j.classList.toggle('aan', !!waarde && metJoker.has(waarde)); j.setAttribute('aria-pressed', j.classList.contains('aan'));
         j.addEventListener('click', () => { j.classList.toggle('aan'); j.setAttribute('aria-pressed', j.classList.contains('aan')); });
@@ -592,11 +598,14 @@
   const gooiUitleg = () => '';   // uitleg over schudden en gooien staat niet meer in beeld (Daniel, 24 nov)
   // worplijst op de boekenkast: wat je in deze ronde allemaal kunt gooien (alleen in beeld als de Kerstman opzij schuift)
   const worplijst = document.getElementById('worplijst');
+  // Pakjesstorm en dergelijke vallen maar één keer per spel (Daniel, 4 dec); daarna geldt wat er in het thema bij 'daarna' staat
+  const actieVan = ogen => { const a = ronde().acties[ogen], e = window.__eenmalig?.[a]; return e && (stand.eenmalig || []).includes(a) ? e.tekst : a; };
+  const worpNaam = (r, o) => { const a = r.acties?.[o], e = window.__eenmalig?.[a]; return e?.kort && (stand?.eenmalig || []).includes(a) ? e.kort : window.korteActie(r, o); };
   function vulWorplijst() {
     const r = ronde(); if (!worplijst || !r?.dobbel) return;
     const ogen = r.stenen === 2 ? [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [1, 2, 3, 4, 5, 6];
     worplijst.classList.remove('uitslag');
-    worplijst.innerHTML = `<div class="kop">What you can roll</div>` + ogen.map(o => `<div class="r" data-oog="${o}"><b>${o}</b><span>${esc(window.korteActie(r, o))}</span></div>`).join('');
+    worplijst.innerHTML = `<div class="kop">What you can roll</div>` + ogen.map(o => `<div class="r" data-oog="${o}"><b>${o}</b><span>${esc(worpNaam(r, o))}</span></div>`).join('');
   }
   function markeerWorp(ogen) {
     worplijst?.querySelector(`[data-oog="${ogen}"]`)?.classList.add('gegooid');
@@ -639,7 +648,7 @@
     stand.worpen = (stand.worpen || 0) + 1;    // beurten tellen (spreiding van lievelingsopdrachten en grote nummers)
     if (!(stand.gegooid || []).includes(speler())) stand.gegooid = [...(stand.gegooid || []), speler()];   // wie al eens gooide (uitleg op de telefoon alleen de eerste keer)
     if (D()) D().slot = true;                  // één worp per beurt: niet meteen nog eens gooien
-    const boekt = ['lootje', 'lootje-samen', 'vraag', 'pong'].includes(ronde().acties[ogen]);   // deze worp leidt naar het boek
+    const boekt = ['lootje', 'lootje-samen', 'vraag', 'pong'].includes(actieVan(ogen));   // deze worp leidt naar het boek
     if (boekt) sint.boekStraks?.();   // zo meteen het boek: niet gaan rondkijken, klaarzitten
     sint.kijkTerug();                          // de Kerstman kijkt al terug naar de spelers terwijl iedereen de uitslag ziet
     // Daniel (29 nov): de stenen verdwenen te vroeg. Gewone uitslag: ze blijven liggen tot de volgende beurt (stenenWeg in beurt());
@@ -782,7 +791,8 @@
 
   async function uitkomst(ogen) {
     kiesIemand();
-    const actie = ronde().acties[ogen];
+    const actie = actieVan(ogen);
+    if (window.__eenmalig?.[actie]) { stand.eenmalig = [...(stand.eenmalig || []), actie]; bewaar(); }
     if (actie === 'lootje' || actie === 'lootje-samen') return lootje(ogen, actie === 'lootje-samen');
     if (actie === 'vraag' || actie === 'pong') return lootje(ogen, false, actie);   // finale: quizvraag of Zuurstokpong
     let vast = null;
