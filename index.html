@@ -1,3 +1,96 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Christmas Game</title>
-<meta http-equiv="refresh" content="0; url=spel/"><script>location.replace('spel/' + location.search + location.hash)</script>
-<p><a href="spel/">Open the game</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Game: free online gift exchange dice game</title>
+<meta name="description" content="Free Christmas dice game for your gift exchange, hosted by Santa on your TV. Roll, swap and steal gifts. A fresh take on White Elephant and Dirty Santa.">
+<link rel="canonical" href="https://christmasgame.app/">
+<link rel="alternate" hreflang="en" href="https://christmasgame.app/">
+<link rel="alternate" hreflang="nl" href="https://christmasgame.app/kerstspel/">
+<link rel="alternate" hreflang="x-default" href="https://christmasgame.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://christmasgame.app/">
+<meta property="og:title" content="Christmas Game">
+<meta property="og:description" content="You roll. Santa decides who gets the gifts.">
+<meta property="og:image" content="https://christmasgame.app/img/kerstman.jpg">
+<meta name="theme-color" content="#0d0504">
+<script>if (/[?&]toegang=/.test(location.search)) location.replace('spel/' + location.search + location.hash)</script>
+<link rel="preload" as="image" href="img/kerstman.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Christmas Game", "url": "https://christmasgame.app/", "description": "Free Christmas dice game for your gift exchange, hosted by Santa on your TV. Roll, swap and steal gifts. A fresh take on White Elephant and Dirty Santa.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "A.vontura Games"}}</script>
+<style>
+  /* Voorpagina (4 dec), zelfde stijl als sinterklaasspel.app: donker, twee kleuren, drie letterniveaus. Geen iconen, geen emoji. */
+  :root { --nacht:#0d0504; --goud:#d9b45a; --goud-licht:#f1d68a; --lijn:rgba(217,180,90,.2); --tekst:#f3e6c8; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--nacht); color: var(--tekst); font: 400 1.2rem/1.6 "EB Garamond", Georgia, serif; overflow-x: hidden; }
+  a { color: var(--goud-licht); text-underline-offset: .2em; }
+  h1, h2, h3, .knop, .leeftijd b, footer { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; }
+  .maker { position: absolute; left: clamp(14px,4vw,40px); top: 14px; z-index: 4; width: clamp(76px,7vw,100px); aspect-ratio: 957/812; background: var(--goud); opacity: .9;
+    -webkit-mask: url(img/avontura-games-klein.svg) center/contain no-repeat; mask: url(img/avontura-games-klein.svg) center/contain no-repeat; }
+  .held { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 8rem clamp(1.4rem,6vw,5rem) 4rem; }
+  .held::before { content: ""; position: absolute; inset: 0 0 0 30%; background: url(img/kerstman.jpg) 50% 30%/cover no-repeat; }
+  .held::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--nacht) 0%, rgba(13,5,4,0) 20%), linear-gradient(90deg, var(--nacht) 30%, rgba(13,5,4,.75) 42%, rgba(13,5,4,0) 62%); }
+  .held-tekst { position: relative; z-index: 2; max-width: 33rem; }
+  h1 { font-size: clamp(2.9rem,6.4vw,5.6rem); line-height: 1; color: var(--goud-licht); margin: 0 0 .4em; text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+  .onder { font-size: 1.5rem; line-height: 1.4; font-weight: 500; margin: 0 0 1rem; }
+  .held-tekst p { margin-top: 0; }
+  .leeftijd { display: flex; align-items: center; gap: .7em; margin-bottom: 2rem; }
+  .leeftijd b { font-size: 1.2em; line-height: 1; color: var(--goud); border: 2px solid var(--goud); padding: .2em .4em .25em; font-variant-numeric: lining-nums; }
+  .acties { display: grid; gap: .9rem; width: min(100%,22rem); }
+  .knop { display: block; text-align: center; text-decoration: none; font-size: 1.15rem; letter-spacing: .12em; color: #1d0a04; background: linear-gradient(#ecd08a,#c99d43); border: 1px solid #f1d68a; padding: .85rem 1rem; }
+  .knop:hover { filter: brightness(1.08); }
+  .knop.stil { color: var(--goud-licht); background: rgba(13,5,4,.5); border-color: var(--goud); }
+  main section { max-width: 66rem; margin: 0 auto; padding: clamp(2.5rem,6vh,4rem) clamp(1.4rem,5vw,3rem); border-top: 1px solid var(--lijn); }
+  h2 { font-size: clamp(1.9rem,3.6vw,2.6rem); line-height: 1.15; color: var(--goud-licht); margin: 0 0 1.2rem; }
+  h3 { font-size: 1.4rem; line-height: 1.25; color: var(--goud); margin: 0 0 .4rem; }
+  section p { margin: 0 0 1rem; max-width: 44rem; }
+  .drie { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.4rem; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3.5rem; }
+  ul { margin: 0; padding-left: 1.1rem; } li { margin-bottom: .5rem; } li::marker { color: var(--goud); }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .5rem 0; border-bottom: 1px solid var(--lijn); } th { font-weight: 500; color: var(--goud); }
+  .slot { text-align: center; } .slot .knop { max-width: 22rem; margin: 0 auto; }
+  footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.8rem; padding: 2rem 1.4rem 3rem; border-top: 1px solid var(--lijn); letter-spacing: .08em; }
+  footer a { color: var(--goud); text-decoration: none; } footer a:hover { color: var(--goud-licht); }
+  @media (max-width: 820px) {
+    .held { display: block; min-height: 0; padding: 44svh 1.4rem 2.5rem; }
+    .held::before { inset: 0 0 auto 0; height: 52svh; background-position: 52% 0; }
+    .held::after { background: linear-gradient(0deg, var(--nacht) calc(100% - 52svh), rgba(13,5,4,0) calc(100% - 30svh)); }
+    .drie, .twee { grid-template-columns: 1fr; gap: 1.8rem; }
+    .acties { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="maker" role="img" aria-label="A.vontura Games"></div>
+<header class="held">
+  <div class="held-tekst">
+    <h1>Christmas Game</h1>
+    <p class="onder">You roll. Santa decides who gets the gifts.</p>
+    <p>A free online dice game for your Christmas gift exchange. A pile of presents, two dice and a Santa who calls the shots on your big screen.</p>
+    <p class="leeftijd"><b>14+</b> <span>For adults and teens aged 14 and over</span></p>
+    <div class="acties"><a class="knop" href="spel/">Play now</a><a class="knop stil" href="handleiding.html">How to play</a></div>
+  </div>
+</header>
+<main>
+  <section><h2>How the gift exchange works</h2>
+    <div class="drie"><div><h3>Round 1: the gifts</h3><p>Everyone brings a few wrapped gifts. Take turns rolling two dice. Santa says who takes a gift and who gives one away. Whatever you take, you open right away.</p></div><div><h3>Round 2: swap and steal</h3><p>Everything is unwrapped and the clock is running. Gifts are swapped and stolen until time is up.</p></div><div><h3>Round 3: the final round</h3><p>Nothing is safe until Santa closes his book. What happens here, you will find out at the table.</p></div></div>
+    <p>On some rolls Santa opens his Big Book. Out comes a challenge, a quiz question or a mini-game. He reads them out himself, so nobody has to study the rules.</p></section>
+  <section><h2>What you need</h2>
+    <div class="twee"><ul><li>A laptop or computer, ideally connected to the TV</li><li>A phone: it becomes the dice and goes around the table</li><li>Wrapped gifts, a few per person</li><li>A good hour of your time</li></ul>
+    <table><tr><th>Players</th><th>Gifts per person</th></tr><tr><td>2 to 4</td><td>5</td></tr><tr><td>5 to 7</td><td>4</td></tr><tr><td>8 or more</td><td>3</td></tr></table></div></section>
+  <section><h2>Good to know</h2>
+    <div class="twee">
+    <div><h3>Is this like White Elephant, Yankee Swap or Dirty Santa?</h3><p>It is the same kind of fun: everyone brings wrapped gifts, and they get swapped and stolen. Here the dice decide what happens, and Santa runs the game with challenges in between.</p></div>
+    <div><h3>Is it really free?</h3><p>Yes. You play in your browser, without an account and without downloading anything.</p></div>
+    <div><h3>Do we need real dice?</h3><p>No. You roll with a phone, and the dice land on the big screen.</p></div>
+    <div><h3>Can we add our own challenges?</h3><p>Yes. Write your own, or send the other players a link so they can add theirs before the party.</p></div>
+    </div></section>
+  <section class="slot"><h2>The gifts are on the table?</h2><a class="knop" href="spel/">Play now</a></section>
+</main>
+<footer><a href="kerstspel/" hreflang="nl" lang="nl">Nederlands</a><a href="mailto:avontura.apps@gmail.com">Contact</a></footer>
+</body>
+</html>

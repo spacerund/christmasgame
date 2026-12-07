@@ -1,3 +1,96 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Christmas Game</title>
-<meta http-equiv="refresh" content="0; url=spel/"><script>location.replace('spel/' + location.search + location.hash)</script>
-<p><a href="spel/">Open the game</a></p>
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerst dobbelspel online: gratis kerstspel met cadeautjes</title>
+<meta name="description" content="Gratis kerst dobbelspel met opdrachten voor familie, vrienden of collega's. De Kerstman leidt het spel op jullie tv. Gooi, ruil en steel elkaars cadeautjes.">
+<link rel="canonical" href="https://christmasgame.app/kerstspel/">
+<link rel="alternate" hreflang="en" href="https://christmasgame.app/">
+<link rel="alternate" hreflang="nl" href="https://christmasgame.app/kerstspel/">
+<link rel="alternate" hreflang="x-default" href="https://christmasgame.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://christmasgame.app/kerstspel/">
+<meta property="og:title" content="Kerstspel">
+<meta property="og:description" content="Jullie gooien. De Kerstman bepaalt de buit.">
+<meta property="og:image" content="https://christmasgame.app/img/kerstman.jpg">
+<meta name="theme-color" content="#0d0504">
+<script>if (/[?&]toegang=/.test(location.search)) location.replace('spel/' + location.search + location.hash)</script>
+<link rel="preload" as="image" href="img/kerstman.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kerstspel", "url": "https://christmasgame.app/kerstspel/", "description": "Gratis kerst dobbelspel met opdrachten voor familie, vrienden of collega's. De Kerstman leidt het spel op jullie tv. Gooi, ruil en steel elkaars cadeautjes.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "inLanguage": "nl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "A.vontura Games"}}</script>
+<style>
+  /* Voorpagina (4 dec), zelfde stijl als sinterklaasspel.app: donker, twee kleuren, drie letterniveaus. Geen iconen, geen emoji. */
+  :root { --nacht:#0d0504; --goud:#d9b45a; --goud-licht:#f1d68a; --lijn:rgba(217,180,90,.2); --tekst:#f3e6c8; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--nacht); color: var(--tekst); font: 400 1.2rem/1.6 "EB Garamond", Georgia, serif; overflow-x: hidden; }
+  a { color: var(--goud-licht); text-underline-offset: .2em; }
+  h1, h2, h3, .knop, .leeftijd b, footer { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; }
+  .maker { position: absolute; left: clamp(14px,4vw,40px); top: 14px; z-index: 4; width: clamp(76px,7vw,100px); aspect-ratio: 957/812; background: var(--goud); opacity: .9;
+    -webkit-mask: url(img/avontura-games-klein.svg) center/contain no-repeat; mask: url(img/avontura-games-klein.svg) center/contain no-repeat; }
+  .held { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 8rem clamp(1.4rem,6vw,5rem) 4rem; }
+  .held::before { content: ""; position: absolute; inset: 0 0 0 30%; background: url(img/kerstman.jpg) 50% 30%/cover no-repeat; }
+  .held::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--nacht) 0%, rgba(13,5,4,0) 20%), linear-gradient(90deg, var(--nacht) 30%, rgba(13,5,4,.75) 42%, rgba(13,5,4,0) 62%); }
+  .held-tekst { position: relative; z-index: 2; max-width: 33rem; }
+  h1 { font-size: clamp(2.9rem,6.4vw,5.6rem); line-height: 1; color: var(--goud-licht); margin: 0 0 .4em; text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+  .onder { font-size: 1.5rem; line-height: 1.4; font-weight: 500; margin: 0 0 1rem; }
+  .held-tekst p { margin-top: 0; }
+  .leeftijd { display: flex; align-items: center; gap: .7em; margin-bottom: 2rem; }
+  .leeftijd b { font-size: 1.2em; line-height: 1; color: var(--goud); border: 2px solid var(--goud); padding: .2em .4em .25em; font-variant-numeric: lining-nums; }
+  .acties { display: grid; gap: .9rem; width: min(100%,22rem); }
+  .knop { display: block; text-align: center; text-decoration: none; font-size: 1.15rem; letter-spacing: .12em; color: #1d0a04; background: linear-gradient(#ecd08a,#c99d43); border: 1px solid #f1d68a; padding: .85rem 1rem; }
+  .knop:hover { filter: brightness(1.08); }
+  .knop.stil { color: var(--goud-licht); background: rgba(13,5,4,.5); border-color: var(--goud); }
+  main section { max-width: 66rem; margin: 0 auto; padding: clamp(2.5rem,6vh,4rem) clamp(1.4rem,5vw,3rem); border-top: 1px solid var(--lijn); }
+  h2 { font-size: clamp(1.9rem,3.6vw,2.6rem); line-height: 1.15; color: var(--goud-licht); margin: 0 0 1.2rem; }
+  h3 { font-size: 1.4rem; line-height: 1.25; color: var(--goud); margin: 0 0 .4rem; }
+  section p { margin: 0 0 1rem; max-width: 44rem; }
+  .drie { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.4rem; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3.5rem; }
+  ul { margin: 0; padding-left: 1.1rem; } li { margin-bottom: .5rem; } li::marker { color: var(--goud); }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .5rem 0; border-bottom: 1px solid var(--lijn); } th { font-weight: 500; color: var(--goud); }
+  .slot { text-align: center; } .slot .knop { max-width: 22rem; margin: 0 auto; }
+  footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.8rem; padding: 2rem 1.4rem 3rem; border-top: 1px solid var(--lijn); letter-spacing: .08em; }
+  footer a { color: var(--goud); text-decoration: none; } footer a:hover { color: var(--goud-licht); }
+  @media (max-width: 820px) {
+    .held { display: block; min-height: 0; padding: 44svh 1.4rem 2.5rem; }
+    .held::before { inset: 0 0 auto 0; height: 52svh; background-position: 52% 0; }
+    .held::after { background: linear-gradient(0deg, var(--nacht) calc(100% - 52svh), rgba(13,5,4,0) calc(100% - 30svh)); }
+    .drie, .twee { grid-template-columns: 1fr; gap: 1.8rem; }
+    .acties { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="maker" role="img" aria-label="A.vontura Games"></div>
+<header class="held">
+  <div class="held-tekst">
+    <h1>Kerstspel</h1>
+    <p class="onder">Jullie gooien. De Kerstman bepaalt de buit.</p>
+    <p>Een gratis online dobbelspel voor kerst met cadeautjes en opdrachten. Een berg pakjes, twee dobbelstenen en een Kerstman die de lakens uitdeelt op het grote scherm.</p>
+    <p class="leeftijd"><b>14+</b> <span>Voor volwassenen en tieners vanaf 14 jaar</span></p>
+    <div class="acties"><a class="knop" href="spel/">Speel nu</a><a class="knop stil" href="handleiding.html">Hoe werkt het?</a></div>
+  </div>
+</header>
+<main>
+  <section><h2>Zo gaat het kerst dobbelspel</h2>
+    <div class="drie"><div><h3>Ronde 1: cadeautjes verdelen</h3><p>Iedereen neemt een paar ingepakte cadeautjes mee. Om de beurt gooi je met twee stenen. De Kerstman zegt wie er een pakt en wie er een weggeeft. Wat je pakt, maak je meteen open.</p></div><div><h3>Ronde 2: ruilen en stelen</h3><p>Alles is uitgepakt en de klok loopt. Er wordt geruild en gestolen tot de tijd om is.</p></div><div><h3>Ronde 3: de laatste ronde</h3><p>Niets is zeker tot de Kerstman zijn boek sluit. Wat hier gebeurt, merken jullie aan tafel.</p></div></div>
+    <p>Bij sommige worpen slaat de Kerstman zijn Grote Boek open. Dan komt er een opdracht, een quizvraag of een spelletje. Hij leest ze zelf voor, dus niemand hoeft de regels uit te zoeken.</p></section>
+  <section><h2>Wat heb je nodig?</h2>
+    <div class="twee"><ul><li>Een laptop of computer, het liefst aan de tv</li><li>Een telefoon: die wordt de dobbelsteen en gaat rond aan tafel</li><li>Ingepakte cadeautjes, een paar per persoon</li><li>Ruim een uur de tijd</li></ul>
+    <table><tr><th>Spelers</th><th>Cadeautjes per persoon</th></tr><tr><td>2 tot 4</td><td>5</td></tr><tr><td>5 tot 7</td><td>4</td></tr><tr><td>8 of meer</td><td>3</td></tr></table></div></section>
+  <section><h2>Goed om te weten</h2>
+    <div class="twee">
+    <div><h3>Is het echt gratis?</h3><p>Ja. Je speelt in je browser, zonder account en zonder iets te downloaden.</p></div>
+    <div><h3>Kun je het met collega's spelen?</h3><p>Ja. Het werkt net zo goed op een kerstborrel als thuis met familie of vrienden. Je hebt alleen een groot scherm en cadeautjes nodig.</p></div>
+    <div><h3>Heb je echte dobbelstenen nodig?</h3><p>Nee. Je gooit met een telefoon en de stenen rollen op het grote scherm.</p></div>
+    <div><h3>Kun je eigen opdrachten toevoegen?</h3><p>Ja. Schrijf ze zelf, of stuur de andere spelers een link zodat ze vooraf iets kunnen verzinnen.</p></div>
+    </div></section>
+  <section class="slot"><h2>Liggen de cadeautjes klaar?</h2><a class="knop" href="spel/">Speel nu</a></section>
+</main>
+<footer><a href="../" hreflang="en" lang="en">English</a><a href="https://sinterklaasspel.app/">Sinterklaasspel</a><a href="mailto:avontura.apps@gmail.com">Contact</a></footer>
+</body>
+</html>
