@@ -523,8 +523,18 @@
     if (location.hash) { o.remove(); return; }   // testlinks (#boek, #eindscene) slaan het over
     window.__opening = true;
     const a = new Audio('../audio/beginscherm.mp3'); a.loop = true; a.volume = .8; a.preload = 'none';   // Daniels 'Jolly Old Saint Nicholas' (Suno, 4 dec), 3,5 MB: pas ophalen als het echt gaat klinken
+    // Daniel, 7 dec ('ik hoor geen muziek', daarna 'de fade-out komt veel te vroeg'): het beginnummer start ook bij een klik op Open het boek
+    // en speelt door tot het spel echt begint (namen ingevuld of verder met het vorige spel). Zolang wacht de gewone muziek (window.__beginLied).
     const door = () => { if (o.classList.contains('weg')) return; o.classList.add('weg'); window.__opening = false;
-      const t0 = performance.now(), v0 = a.volume; const uit = () => { const k = Math.min(1, (performance.now() - t0) / 1200); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(uit); else { a.pause(); o.remove(); } }; uit(); };
+      if (a.paused) a.play().catch(() => {}); window.__beginLied = true;
+      setTimeout(() => o.remove(), 1200); };
+    // de volumeschuif Muziek geldt ook voor het beginnummer (Daniel, 7 dec: 'volume doet niets'); 50 = gewoon (0,8)
+    const beginVol = () => Math.min(1, .8 * (window.__muziek?.niveau ?? 50) / 50);
+    a.volume = beginVol();
+    addEventListener('input', e => { if (window.__beginLied && e.target.matches?.('[data-regie-vol], [data-vol="muziek"]')) setTimeout(() => { a.volume = beginVol(); }, 0); }, true);
+    addEventListener('spel-begint', () => { if (!window.__beginLied) return; window.__beginLied = false;
+      const t0 = performance.now(), v0 = a.volume; const uit = () => { const k = Math.min(1, (performance.now() - t0) / 3000); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(uit); else a.pause(); }; uit();
+      setTimeout(() => window.__muziek?.start?.(), 1500); });
     o.addEventListener('pointerdown', e => { e.stopPropagation(); if (e.target === knop) door(); else if (e.target.id === 'opening-hand') window.__handleiding(); else if (a.paused) a.play().catch(() => {}); }, true);
     // sneltoetsen van de browser (herladen, volledig scherm) met rust laten
     addEventListener('keydown', e => { if (!window.__opening || document.querySelector('.hand-paneel') || e.metaKey || e.ctrlKey || e.altKey || /^F\d+$/.test(e.key)) return; e.stopPropagation(); e.preventDefault(); if (e.key === 'Enter' || e.key === ' ') door(); else if (a.paused) a.play().catch(() => {}); }, true);

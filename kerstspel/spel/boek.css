@@ -353,7 +353,9 @@ html.boekmenu body .laag-ui:is(.balk, .sluier:not(:has(.opzet))) .knop.stil { fo
 html.boekmenu body .laag-ui:is(.balk, .sluier:not(:has(.opzet))) .knop::before { content: none !important; }
 /* klok, worplijst en de geluidsmelding: tekst in de scène */
 html.boekmenu body .klok { font-family: "IM Fell English", Georgia, serif !important; color: #ecc970; text-shadow: 0 0 .25cqw #000, 0 0 1.4cqw rgba(0,0,0,.85); }
-html.boekmenu body .worplijst { background: radial-gradient(ellipse at 50% 50%, rgba(12,4,2,.55), transparent 72%) !important; }
+/* worplijst: donkerder vlak, zodat een kaars of lampje van de achtergrond er niet door schijnt (Daniel, 7 dec) */
+html.boekmenu body .worplijst { background: radial-gradient(ellipse at 50% 50%, rgba(12,4,2,.9), rgba(12,4,2,.78) 62%, transparent 100%) !important; }
+html.boekmenu body .worplijst.uitslag .r:not(.gegooid) { opacity: 1; color: #8a7b66; }
 html.boekmenu body .klik-melding { background: none !important; border: 0 !important; box-shadow: none !important; font: italic 1.05rem "IM Fell English", Georgia, serif !important; color: #eedfb8 !important;
   text-shadow: 0 0 .2rem #000, 0 0 .9rem rgba(0,0,0,.9) !important; }
 /* waarschuwing (naar de volgende ronde): een los vel papier */

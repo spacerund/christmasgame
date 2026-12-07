@@ -422,6 +422,7 @@
         if (new Set(spelers.map(s => s.toLocaleLowerCase())).size < spelers.length) return meld('Two players have the same name. Add a letter to one of them.');
         // er ligt nog een spel: eerst 'Zeker?', en bevestigen kan alleen met een echte klik (e.detail > 0), zodat Enter het vorige spel nooit per ongeluk wist
         if (kanVerder && ((knop.dataset.zeker && e.detail === 0) || !zeker(knop, 'Sure? The previous game is lost'))) return;
+        dispatchEvent(new Event('spel-begint'));   // beginnummer fadet nu pas weg (index.html)
         stand = { spelers, jokerRecht: jokerNamen(), ronde: null, beurt: 0, stapel: null, klokEind: null, begon: Date.now() };   // begon: o.a. voor het lieveheersbeestje
         bewaar();
         const sec = aftelSeconden();
@@ -436,6 +437,7 @@
         // nieuwe volgorde (of namen) overnemen; wie aan de beurt was blijft aan de beurt
         const nu = eerder.spelers[eerder.beurt % eerder.spelers.length];
         const spelers = [...lijst.querySelectorAll('input.naam')].map(i => i.value.trim()).filter(Boolean);
+        dispatchEvent(new Event('spel-begint'));   // beginnummer fadet nu pas weg (index.html)
         stand = eerder; tijdOm = !!stand.om; stand.ronde = Math.min(stand.ronde, S.rondes.length - 1);   // de klok was al om; of de ronde is intussen uit de instellingen gehaald
         if (spelers.length >= 2) { stand.spelers = spelers; stand.beurt = Math.max(0, spelers.indexOf(nu)); }
         stand.jokerRecht = jokerNamen(); bewaar(); tekenRegie(); beurt();
@@ -538,6 +540,7 @@
   // ---------- 3. een beurt ----------
   function stenenWeg() { if (dobbelt) return; dobbelEl.classList.remove('aan'); sintOpzij(false); }
   async function beurt() {
+    dispatchEvent(new Event('spel-begint'));   // ook na herladen midden in een spel: beginnummer weg, gewone muziek aan (index.html)
     stenenWeg();   // de stenen van de vorige worp gaan pas nu weg
     if (tijdOm) return einde();
     const r = ronde();
@@ -852,6 +855,12 @@
   // ---------- Even niet kijken / Don't look (Daniel, 30 nov) ----------
   // Santa reads out only who must not look. The secret is shown large, without voice, until someone presses Done reading.
   async function geheimScherm(naam, geheim) {
+    // eerst omdraaien, dan pas het geheim (Daniel, 7 dec: niet meteen de opdracht laten zien)
+    const om = await toon(`<div class="geheim-paneel"><div class="geheim-kop">No peeking, ${esc(naam)}!</div>
+      <div class="geheim-tekst">Turn around so you can't see the screen. The rest of the table is about to read a secret.</div>
+      <div class="knoppen"><button class="knop hoofd">${esc(naam)} isn't looking</button></div></div>`, 'geheim-laag');
+    await new Promise(r => om.querySelector('.hoofd').addEventListener('click', r, { once: true }));
+    weg(); await wacht(350);
     const el = await toon(`<div class="geheim-paneel"><div class="geheim-kop">Not for ${esc(naam)}</div>
       <div class="geheim-tekst">${esc(vul(geheim))}</div>
       <div class="knoppen"><button class="knop hoofd">Done reading</button></div></div>`, 'geheim-laag');

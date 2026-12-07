@@ -1,4 +1,4 @@
-// Achtergrondmuziek: KERST = Daniels 'Jingle Bells' (Suno, 4 dec; bron kerstspel/assets/kerst/muziek/jingle-bells-bron.mp3), even hard gezet als het vorige nummer 'jingle mood'.
+// Achtergrondmuziek: KERST = Daniels 'Jingle Bells' (Suno, 4 dec; bron kerstspel/assets/kerst/muziek/jingle-bells-bron.mp3), 11,7 dB zachter dan de bron (7 dec, Daniel hoorde hem niet: 6 dB harder dan eerst).
 // Nummer speelt helemaal af, dan een ministilte, dan opnieuw van voren (Daniel: geen overvloeier, stilte is niet erg). Start bij de eerste klik of toets (browsers spelen pas
 // geluid na een gebaar). Uitzetten of een minispel = uitfaden en pauzeren; daarna gaat hij verder vanaf hetzelfde
 // punt en fadet langzaam in. Aan/uit en de plek in het nummer worden onthouden (ook na herladen).
@@ -6,7 +6,9 @@
   const MUZIEK = { bestand: 'geluid/achtergrond.mp3', volume: 0.14, uit: 1.2, in: 5, stilte: 1.5 };
   // volumeregelaar op het scherm (0-100): 50 = 0,14 (de oude stand)
   const NIVEAU = 'kerstspel-muziekniveau';
-  try { const n = +localStorage.getItem(NIVEAU); if (n >= 0 && localStorage.getItem(NIVEAU) !== null) MUZIEK.volume = 0.28 * n / 100; } catch {}
+  // schuif 0-100 (Daniel, 7 dec: 'volume doet niets', het oude bereik 0-0,28 was maar 6 dB): 50 = 0,14, elke 12,5 = 2x zo hard, 100 = 16x (+24 dB), 0 = stil
+  const NAAR = n => n <= 0 ? 0 : 0.14 * 2 ** ((n - 50) / 12.5), VAN = v => v <= 0 ? 0 : Math.max(1, Math.min(100, Math.round(50 + 12.5 * Math.log2(v / 0.14))));
+  try { const n = +localStorage.getItem(NIVEAU); if (n >= 0 && localStorage.getItem(NIVEAU) !== null) MUZIEK.volume = NAAR(n); } catch {}
   const OPSLAG = 'kerstspel-muziek', PLEK = 'kerstspel-muziek-plek-2';
   let aan = true, plek0 = 0;
   try { aan = localStorage.getItem(OPSLAG) !== 'uit'; plek0 = parseFloat(localStorage.getItem(PLEK)) || 0; } catch {}
@@ -62,7 +64,7 @@
     }
   }
   async function start() {
-    if (window.__opening) return;   // openingsscherm speelt eerst het uitnodigingsmuziekje
+    if (window.__opening || window.__beginLied) return;   // openingsscherm en namen: eerst het beginnummer
     if (bezig) return;
     if (ctx) { if (hoorbaar() && ctx.state === 'suspended') bijwerken(); return; }
     bezig = true;
@@ -82,6 +84,7 @@
 
   window.__muziek = {
     get aan() { return aan; },
+    start() { start(); },   // na het beginnummer (index.html, bij 'spel-begint')
     zet(v) { aan = v; try { localStorage.setItem(OPSLAG, v ? 'aan' : 'uit'); } catch {} if (ctx) bijwerken(); else start(); },
     // zak(s, rest, uit): de muziek gaat s seconden naar een deel van haar volume (rest: 0 = helemaal stil, .25 = een kwart) en
     // komt dan rustig terug; uit = in hoeveel seconden ze wegzakt. Voor een deuntje uit geluid.js: een muzikaal deuntje krijgt
@@ -93,10 +96,10 @@
     get plek() { return plek(); },
     get lus() { return [lusBegin, lusEind]; },
     vernieuw() { bijwerken(); if (!ctx) start(); },
-    get niveau() { return Math.round(MUZIEK.volume / 0.28 * 100); },
+    get niveau() { return VAN(MUZIEK.volume); },
     set niveau(n) {
       n = Math.max(0, Math.min(100, Math.round(n)));
-      MUZIEK.volume = 0.28 * n / 100; try { localStorage.setItem(NIVEAU, n); } catch {}
+      MUZIEK.volume = NAAR(n); try { localStorage.setItem(NIVEAU, n); } catch {}
       if (ctx && hoorbaar()) faden(MUZIEK.volume, 0.2);
     },
   };
