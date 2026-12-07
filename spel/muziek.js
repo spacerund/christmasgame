@@ -1,4 +1,4 @@
-// Achtergrondmuziek: KERST = 'jingle mood' (Daniel, 29 nov; bron assets/kerst/muziek/jingle-mood-bron.mp3, 17 dB zachter gezet zodat hij even hard klinkt als het oude Sint-nummer).
+// Achtergrondmuziek: KERST = Daniels 'Jingle Bells' (Suno, 4 dec; bron kerstspel/assets/kerst/muziek/jingle-bells-bron.mp3), even hard gezet als het vorige nummer 'jingle mood'.
 // Nummer speelt helemaal af, dan een ministilte, dan opnieuw van voren (Daniel: geen overvloeier, stilte is niet erg). Start bij de eerste klik of toets (browsers spelen pas
 // geluid na een gebaar). Uitzetten of een minispel = uitfaden en pauzeren; daarna gaat hij verder vanaf hetzelfde
 // punt en fadet langzaam in. Aan/uit en de plek in het nummer worden onthouden (ook na herladen).
@@ -7,7 +7,7 @@
   // volumeregelaar op het scherm (0-100): 50 = 0,14 (de oude stand)
   const NIVEAU = 'christmasgame-muziekniveau';
   try { const n = +localStorage.getItem(NIVEAU); if (n >= 0 && localStorage.getItem(NIVEAU) !== null) MUZIEK.volume = 0.28 * n / 100; } catch {}
-  const OPSLAG = 'christmasgame-muziek', PLEK = 'christmasgame-muziek-plek';
+  const OPSLAG = 'christmasgame-muziek', PLEK = 'christmasgame-muziek-plek-2';
   let aan = true, plek0 = 0;
   try { aan = localStorage.getItem(OPSLAG) !== 'uit'; plek0 = parseFloat(localStorage.getItem(PLEK)) || 0; } catch {}
   let ctx = null, master = null, buf = null, gedoken = false, bezig = false, pauzeTimer = null;

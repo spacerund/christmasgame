@@ -522,7 +522,7 @@
     const o = document.getElementById('opening'), knop = document.getElementById('opening-knop');
     if (location.hash) { o.remove(); return; }   // testlinks (#boek, #eindscene) slaan het over
     window.__opening = true;
-    const a = new Audio('../audio/grote-boek.mp3'); a.loop = true; a.volume = .8; a.preload = 'none';   // 3,4 MB: pas ophalen als het echt gaat klinken
+    const a = new Audio('../audio/beginscherm.mp3'); a.loop = true; a.volume = .8; a.preload = 'none';   // Daniels 'Jolly Old Saint Nicholas' (Suno, 4 dec), 3,5 MB: pas ophalen als het echt gaat klinken
     const door = () => { if (o.classList.contains('weg')) return; o.classList.add('weg'); window.__opening = false;
       const t0 = performance.now(), v0 = a.volume; const uit = () => { const k = Math.min(1, (performance.now() - t0) / 1200); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(uit); else { a.pause(); o.remove(); } }; uit(); };
     o.addEventListener('pointerdown', e => { e.stopPropagation(); if (e.target === knop) door(); else if (e.target.id === 'opening-hand') window.__handleiding(); else if (a.paused) a.play().catch(() => {}); }, true);

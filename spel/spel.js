@@ -1393,7 +1393,7 @@
     await wacht(EIND.doekStil);
     f.querySelector('img.doek-achter').style.opacity = 0;   // de Kerstman van het doekbeeld neemt het over (zelfde houding)
     eindNiveau0 = null; eindVolume();
-    const lied = new Audio(S.eindMuziek || '../audio/grote-boek.mp3');
+    const lied = new Audio(S.eindMuziek || '../audio/eindscene.mp3');
     lied.volume = 0; lied.play().catch(() => {});
     const t0 = performance.now(); const op = () => { const x = Math.min(1, (performance.now() - t0) / 1500); lied.volume = eindVolume() * x; if (x < 1) requestAnimationFrame(op); }; op();
     window.__eindLied = lied;
