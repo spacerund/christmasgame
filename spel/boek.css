@@ -434,3 +434,12 @@ html.boekmenu body .boek-vak .inst-body .worp-voet * { font-size: var(--m-klein)
 
 /* telefoon: de hint over de muis viel over de knop van het openingsscherm, en een tik zet het geluid daar vanzelf aan */
 @media (max-width: 700px) { html.boekmenu body .klik-melding { display: none !important; } }
+
+/* tien lievelingsopdrachten bovenaan Sint/Kerstman zegt (Daniel, 7 dec) */
+html.boekmenu body .inst-body .favorieten { margin: 0 0 1.6em; }
+html.boekmenu body .inst-body .fav-lijst { list-style: none; margin: .5em 0 0; padding: 0; }
+html.boekmenu body .inst-body .fav-lijst li { display: flex; align-items: baseline; gap: .7em; break-inside: avoid; }
+html.boekmenu body .inst-body .fav-lijst .fav-nr { width: 1.3em; text-align: right; color: #8a2a1c; font-variant-numeric: lining-nums; }
+html.boekmenu body .inst-body .fav-lijst input { flex: 1; min-width: 0; background: transparent !important; border: 0 !important; border-bottom: 1px solid rgba(43,29,18,.35) !important; border-radius: 0 !important; box-shadow: none !important; font: inherit !important; color: inherit !important; padding: .3em 0 !important; }
+html.boekmenu body .inst-body .fav-lijst input:focus { outline: none; border-bottom-color: #8a2a1c !important; }
+html.boekmenu body .inst-body .sint-soorten .mee { margin-right: .4em; }

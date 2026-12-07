@@ -515,14 +515,22 @@ window.zeker = function (knop, vraag = 'Sure?') {
     const soort = Object.entries(SINT_SOORT).map(([k, [naam, past]]) => { const deze = std.filter(past); if (!deze.length) return '';
       const aan = deze.some(l => l.aan); return `<label class="sint-soort"><input type="checkbox" data-sint-soort="${k}" ${aan ? 'checked' : ''}> ${naam}</label>`; }).join('');
     return `<section class="sint-verrassing"><div class="bus-kop"><b>Santa's cards</b><span>${std.length - vragen} challenges and ${vragen} quiz questions. You can't see them: they are a surprise for you too.</span></div>
-      <div class="sint-soorten">${soort}</div>
+      <div class="sint-soorten"><span class="mee">Taking part:</span>${soort}</div>
       <button type="button" class="inst-knop stil" data-doe="sint-zien">${sintZien ? 'Hide them again' : 'Show them anyway'}</button></section>`;
   }
+  // ---------- tien lievelingsopdrachten (Daniel, 7 dec) ----------
+  // Tien regels om in te typen, bovenaan het hoofdstuk. Elke regel = een eigen kaart met fav: 0-9 (staat niet in de gewone lijst).
+  // Eigen kaarten hebben in spel.js al voorrang (isLief), dus ze komen zeker een keer langs. Niet ingesproken: alleen op het scherm.
+  function favHtml() {
+    const r = k => S.lootjes.find(l => l.fav === k);
+    return `<section class="favorieten"><div class="bus-kop"><b>Your 10 favourite challenges</b><span>Type the challenges you definitely want to do. Each one comes up once. They appear on the screen, but are not read out.</span></div>
+      <ol class="fav-lijst">${Array.from({ length: 10 }, (_, k) => `<li><span class="fav-nr">${k + 1}</span><input type="text" data-fav="${k}" maxlength="160" aria-label="Challenge ${k + 1}" placeholder="${k ? '' : esc('For example: Do your best impression of someone at the table.')}" value="${esc(r(k)?.tekst || '')}"></li>`).join('')}</ol></section>`;
+  }
   function htmlLootjes() {
-    const eigen = S.lootjes.filter(l => sintZien || !vanSint(l)), aan = eigen.filter(l => l.aan).length;
+    const eigen = S.lootjes.filter(l => (sintZien || !vanSint(l)) && l.fav == null), aan = eigen.filter(l => l.aan).length;
     // Rustig houden (Daniel, 28 nov: ingewikkeld en onoverzichtelijk): één zin uitleg; zoeken en sorteren verschijnen pas bij
     // tien of meer opdrachten; namen invoegen staat op de kaart waar je in typt; toevoegen is een kaart in het raster.
-    return `${sintHtml()}<p class="inst-uitleg">${sintZien ? 'Everything Santa can read out from this book.' : 'Your own challenges. Santa reads these out too.'}</p>
+    return `${favHtml()}${sintHtml()}<p class="inst-uitleg">${sintZien ? 'Everything Santa can read out from this book.' : 'Your own challenges. Santa reads these out too.'}</p>
       <div class="zoek${eigen.length < 10 ? ' weinig' : ''}"><input type="text" id="zoek" placeholder="Search" value="${esc(zoekterm)}"><span class="teller">${aan} of ${eigen.length} are in play</span>
         <button class="inst-knop stil" data-doe="sorteer" title="Order in this list: favorite challenges, questions, mini-games, ordinary challenges. You can still drag them afterwards.">Sort by type</button></div>
       <div id="lijst">${lijstHtml()}</div>${plankHtml()}${busHtml()}`;   // gasten achteraan: zelden nodig (Daniel, kritische ronde 29 nov)
@@ -611,7 +619,7 @@ window.zeker = function (knop, vraag = 'Sure?') {
   function lijstHtml() {
     const z = zoekterm.toLowerCase();
     let nr = 0;   // nummer onder de zichtbare kaarten
-    return S.lootjes.map((l, i) => (sintZien || !vanSint(l)) && (!z || l.tekst.toLowerCase().includes(z)) ? `
+    return S.lootjes.map((l, i) => (sintZien || !vanSint(l)) && l.fav == null && (!z || l.tekst.toLowerCase().includes(z)) ? `
       <div class="lootje ${l.aan ? '' : 'uit'} ${l.lief ? 'lief' : ''}" data-lootje="${i}">
         <div class="nr" title="${zoekterm ? 'Clear the search to drag' : 'Drag to arrange the list. The order in the game does not depend on it.'}">${++nr}</div>
         <input type="checkbox" data-veld="aan" title="In play" ${l.aan ? 'checked' : ''}>
@@ -754,6 +762,13 @@ window.zeker = function (knop, vraag = 'Sure?') {
     if (el.id === 'importbestand' && e.type === 'change') return importeer(el.files[0]);
     if (el.dataset.sintSoort && e.type === 'change') {   // een soort kaarten van de Sint aan of uit, zonder ze te laten zien
       const past = SINT_SOORT[el.dataset.sintSoort][1]; S.lootjes.filter(l => vanSint(l) && past(l)).forEach(l => { l.aan = el.checked; }); bewaar(); return;
+    }
+    if (el.dataset.fav != null) {   // lievelingsopdracht: typen = kaart maken of bijwerken, leeg en weg = kaart weg
+      const k = +el.dataset.fav, tekst = el.value.replace(/\s+/g, ' ').trim(), l = S.lootjes.find(x => x.fav === k);
+      if (tekst) { if (l) { l.tekst = tekst; l.aan = true; } else S.lootjes.push({ tekst, aan: true, fav: k }); }
+      else if (l && e.type === 'change') S.lootjes.splice(S.lootjes.indexOf(l), 1);
+      if (e.type === 'change') { bewaar(); tellers(); }
+      return;
     }
     if (!veld) return;
     const sec = el.closest('[data-ronde]'), lo = el.closest('[data-lootje]');
